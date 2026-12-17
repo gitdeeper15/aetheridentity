@@ -22,7 +22,7 @@
 [![PyPI](https://img.shields.io/badge/PyPI-2.0.0-gold?logo=pypi&logoColor=white)](https://pypi.org/project/aetheridentity/)
 
 <!-- Family -->
-[![Aether Family](https://img.shields.io/badge/Aether%20Family-8%20dimensions%20(candidate)-purple)](https://aetheridentity.netlify.app)
+[![Aether Family](https://img.shields.io/badge/Aether%20Family-8%20dimensions%20(candidate)-purple)](https://gitdeeper15.github.io/aetheridentity/)
 [![Pages](https://img.shields.io/badge/Pages-33-blue)](paper/)
 [![References](https://img.shields.io/badge/References-29-blue)](paper/)
 
@@ -34,7 +34,7 @@
 
 <!-- Publication -->
 [![Paper](https://img.shields.io/badge/Paper-Zenodo-blue)](https://doi.org/10.5281/zenodo.24102739)
-[![Website](https://img.shields.io/badge/Website-aetheridentity.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://aetheridentity.netlify.app)
+[![Website](https://img.shields.io/badge/Website-gitdeeper15.github.io%2Faetheridentity-00C7B7)](https://gitdeeper15.github.io/aetheridentity/)
 
 ---
 
@@ -353,7 +353,8 @@ Interdisciplinary AI Researcher, Ronin Institute / Rite of Renaissance
 | Codeberg | [codeberg.org/gitdeeper15/aetheridentity](https://codeberg.org/gitdeeper15/aetheridentity) |
 | Bitbucket | [bitbucket.org/gitdeeper15/aetheridentity](https://bitbucket.org/gitdeeper15/aetheridentity) |
 | PyPI | [pypi.org/project/aetheridentity](https://pypi.org/project/aetheridentity/) |
-| Website | [aetheridentity.netlify.app](https://aetheridentity.netlify.app) |
+| Website (primary) | [gitdeeper15.github.io/aetheridentity](https://gitdeeper15.github.io/aetheridentity/) |
+| Website (backup) | [aetheridentity.netlify.app](https://aetheridentity.netlify.app/) |
 
 ---
 
