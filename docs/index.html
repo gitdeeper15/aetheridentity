@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherIdentity v2.0.0 — Experimental Reference Implementation</title>
+    <style>
+        :root {
+            --paper: #f0f7f3;
+            --paper-alt: #e3f0e8;
+            --ink: #0f2419;
+            --ink-soft: #4a6b5a;
+            --line: #d4e8dc;
+            --accent: #198754;
+            --accent-light: #20a366;
+            --accent-soft: #e3f0e8;
+            --code-bg: #e3f0e8;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 820px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 18px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .navbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+        .nav-container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+        .nav-links a {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a.active { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .hero { padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+        .hero .badge {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-soft);
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+        .hero .subtitle { font-style: italic; font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 1rem; }
+        .hero p { color: var(--ink-soft); font-size: 1rem; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+        .badges a {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--line);
+            background: var(--paper-alt);
+            text-decoration: none;
+            color: var(--ink-soft);
+        }
+        .badges a:hover { color: var(--ink); border-color: var(--accent); }
+        .cta { margin-top: 1.25rem; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+        .cta a {
+            display: inline-block;
+            padding: 0.55rem 1rem;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .cta a:hover { background: var(--accent-light); }
+        section { margin-bottom: 2.5rem; }
+        section h3 {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .stat .num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+        .stat .label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            margin-top: 0.3rem;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 1rem; }
+        th, td { padding: 0.55rem 0.4rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+        }
+        pre {
+            background: var(--code-bg);
+            padding: 1rem 1.15rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            line-height: 1.65;
+            border-left: 3px solid var(--accent);
+        }
+        code { font-family: var(--mono); }
+        p code, li code, td code { background: var(--code-bg); padding: 0.08rem 0.35rem; font-size: 0.88em; }
+        a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        a:hover { color: var(--accent-light); }
+        .note {
+            border-left: 3px solid var(--accent);
+            padding: 0.75rem 1rem;
+            background: var(--accent-soft);
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            margin: 1.25rem 0;
+        }
+        .footer {
+            border-top: 1px solid var(--line);
+            background: #0f5132;
+            color: #f0dde5;
+            padding: 2.5rem 1.5rem 1rem;
+            margin-top: 3rem;
+        }
+        .footer-container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-brand h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+        .footer-brand p { font-size: 0.9rem; color: #b8d4c4; line-height: 1.6; }
+        .footer-section h3 {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #b8d4c4;
+            margin-bottom: 0.75rem;
+        }
+        .footer-section ul { list-style: none; padding: 0; margin: 0; }
+        .footer-section li { margin: 0.3rem 0; }
+        .footer-section a { font-size: 0.9rem; color: #f0dde5; text-decoration: none; }
+        .footer-section a:hover { color: #ffffff; text-decoration: underline; }
+        .footer-bottom {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding-top: 1rem;
+            border-top: 1px solid #1a6b45;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: #8fb8a3;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .footer-bottom a { color: #b8d4c4; text-decoration: none; }
+        .footer-bottom a:hover { color: #ffffff; }
+        @media (max-width: 680px) {
+            body { font-size: 16px; }
+            .nav-links { display: none; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Aether<span>Identity</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Release · v2.0.0 · Experimental Reference Implementation</span>
+            <h1>AetherIdentity</h1>
+            <p class="subtitle">A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family</p>
+            <p>A formal architecture (v1.0.0) and an experimental reference implementation (v2.0.0) for identity proof, continuity, reputation, Sybil resistance, and delegation in multi-agent software ecosystems. <strong>v2.0.0 implements L1–L5; no real-world deployment is claimed.</strong></p>
+
+            <div class="badges">
+                <a href="https://doi.org/10.5281/zenodo.24102739">Zenodo DOI</a>
+                <a href="https://doi.org/10.6084/m9.figshare.34981891">Figshare DOI</a>
+                <a href="https://doi.org/10.17605/OSF.IO/B6AEN">OSF Preregistration</a>
+                <a href="https://pypi.org/project/aetheridentity/">PyPI</a>
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </div>
+
+            <div class="cta">
+                <a href="https://pypi.org/project/aetheridentity/">pip install aetheridentity</a>
+                <a href="documentation.html">Documentation</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="num">35</div>
+                <div class="label">Tests Passed</div>
+            </div>
+            <div class="stat">
+                <div class="num">93%</div>
+                <div class="label">Coverage</div>
+            </div>
+            <div class="stat">
+                <div class="num">5</div>
+                <div class="label">Layers Implemented</div>
+            </div>
+            <div class="stat">
+                <div class="num">2</div>
+                <div class="label">Experiments Run</div>
+            </div>
+        </div>
+
+        <section>
+            <h3>Status</h3>
+            <div class="note"><strong>Experimental Reference Implementation.</strong> v2.0.0 implements L1–L5 and a minimal independent simulator. No network transport, consensus, or AetherMesh integration is implemented. No real-world deployment has been evaluated. F1–F4 are not falsified by argument; F5 is untested. P1–P2 remain proof sketches, not machine-checked.</div>
+        </section>
+
+        <section>
+            <h3>Version Series</h3>
+            <table>
+                <tr><th>Version</th><th>Status</th><th>Artifact</th></tr>
+                <tr><td>v0.1.0</td><td>Architectural Hypothesis</td><td>Original draft</td></tr>
+                <tr><td>v1.0.0</td><td>Formal Architecture Proposal</td><td>33-page paper</td></tr>
+                <tr><td>v2.0.0</td><td>Experimental Reference Implementation</td><td>Code, tests, experiments, report</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>What v2.0.0 Supports</h3>
+            <table>
+                <tr><th>Component</th><th>Status</th></tr>
+                <tr><td>L1 — Identity</td><td>Implemented</td></tr>
+                <tr><td>L2 — Continuity</td><td>Implemented</td></tr>
+                <tr><td>L3 — Reputation</td><td>Implemented</td></tr>
+                <tr><td>L4 — Sybil resistance</td><td>Implemented</td></tr>
+                <tr><td>L5 — Delegation</td><td>Implemented</td></tr>
+                <tr><td>Simulator</td><td>Implemented</td></tr>
+                <tr><td>Signer interface</td><td>Implemented</td></tr>
+                <tr><td>Record types</td><td>Implemented</td></tr>
+            </table>
+            <div class="note"><strong>Not implemented</strong> (out of scope for v2.0.0): network transport, consensus, AetherMesh integration, fork resolution, recovery after total key loss, single-instance enforcement, Byzantine behavior.</div>
+        </section>
+
+        <section>
+            <h3>Experimental Results</h3>
+            <table>
+                <tr><th>Scenario</th><th>Purpose</th><th>Result</th></tr>
+                <tr><td>S1 — Bootstrap</td><td>Test P2</td><td>P2 not falsified (bootstrap requires an anchor)</td></tr>
+                <tr><td>S6 — Governance overlap</td><td>Test F3</td><td>F3 inconclusive (fragile: holds in some uses, fails in others)</td></tr>
+                <tr><td>S2–S5</td><td>Deferred</td><td>Not run; reported as deferred</td></tr>
+            </table>
+            <div class="note">Scenarios S2–S5 are <strong>deferred</strong>, not passing. The evaluation plan was preregistered on OSF: <a href="https://doi.org/10.17605/OSF.IO/B6AEN">10.17605/OSF.IO/B6AEN</a>.</div>
+        </section>
+
+        <section>
+            <h3>Installation</h3>
+            <pre><code># From PyPI
+pip install aetheridentity
+
+# From source (development)
+git clone https://github.com/gitdeeper15/aetheridentity.git
+cd aetheridentity
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+
+# Run experiments
+python experiments/S1_bootstrap/run.py
+python experiments/S6_governance_overlap/run.py</code></pre>
+            <div class="note">Requires Python 3.10+. Runtime dependency: <code>cryptography &gt;= 41.0</code>.</div>
+        </section>
+
+        <section>
+            <h3>What v2.0.0 Does Not Claim</h3>
+            <ul style="padding-left: 1.4rem;">
+                <li>It does not claim that AetherIdentity is confirmed.</li>
+                <li>It does not claim that F1–F5 are "not falsified".</li>
+                <li>It does not claim that P1–P2 are proven.</li>
+                <li>It does not claim that the architecture is production-ready.</li>
+                <li>It does not claim that the simulator is representative of real deployments.</li>
+            </ul>
+            <div class="note">This is a <strong>research artifact</strong>, not a product.</div>
+        </section>
+
+        <section>
+            <h3>Cite This</h3>
+            <pre><code>@software{baladi2026aetheridentity_v2,
+  author       = {Baladi, Samir},
+  title        = {{AetherIdentity} v2.0.0: Reference Implementation of the
+                  Falsification-First Identity Architecture},
+  year         = {2026},
+  month        = {November},
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.24102739},
+  url          = {https://doi.org/10.5281/zenodo.24102739},
+  note         = {Reference implementation. Paper: v1.0.0.}
+}</code></pre>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherIdentity</h3>
+                <p>A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family. A formal architecture (v1.0.0) and an experimental reference implementation (v2.0.0) for multi-agent software ecosystems.</p>
+                <p style="margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Version 2.0.0 · November 2026</p>
+                <p style="margin-top: 0.25rem;"><a href="https://orcid.org/0009-0003-8903-0029">ORCID: 0009-0003-8903-0029</a></p>
+                <p style="margin-top: 0.25rem;"><a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetheridentity">GitHub (Primary)</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetheridentity">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetheridentity">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetheridentity">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://pypi.org/project/aetheridentity/">PyPI Package</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.24102739">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.34981891">Figshare Preprint</a></li>
+                    <li><a href="https://doi.org/10.17605/OSF.IO/B6AEN">OSF Preregistration</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© AetherIdentity 2026 | All rights reserved</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/gitdeeper15/aetheridentity">GitHub</a> ·
+                <a href="https://pypi.org/project/aetheridentity/">PyPI</a> ·
+                <a href="https://doi.org/10.5281/zenodo.24102739">Zenodo</a> ·
+                <a href="https://doi.org/10.6084/m9.figshare.34981891">Figshare</a> ·
+                <a href="https://doi.org/10.17605/OSF.IO/B6AEN">OSF</a> ·
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

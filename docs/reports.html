@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherIdentity v2.0.0 — Reports &amp; Publications</title>
+    <style>
+        :root {
+            --paper: #f0f7f3; --paper-alt: #e3f0e8; --ink: #0f2419;
+            --ink-soft: #4a6b5a; --line: #d4e8dc; --accent: #198754;
+            --accent-light: #20a366; --accent-soft: #e3f0e8; --code-bg: #e3f0e8;
+            --ok: #2e7d32; --warn: #b26a00; --bad: #b3261e;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 820px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.75; }
+        .navbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+        .nav-container { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; align-items: baseline; justify-content: space-between; }
+        .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+        .nav-links a { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a.active { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .hero { padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+        .hero .badge { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 1.25rem; display: block; }
+        .hero h1 { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; color: var(--accent); }
+        .hero .subtitle { font-style: italic; font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 1rem; }
+        .hero p { color: var(--ink-soft); font-size: 1rem; }
+        section { margin-bottom: 2.5rem; }
+        section h3 { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line); }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 520px; }
+        caption { text-align: left; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); padding-bottom: 0.4rem; }
+        th, td { padding: 0.55rem 0.4rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+        tbody tr:hover { background: var(--paper-alt); }
+        pre { background: var(--code-bg); padding: 1rem 1.15rem; overflow-x: auto; margin: 1rem 0; font-family: var(--mono); font-size: 0.85rem; line-height: 1.65; border-left: 3px solid var(--accent); }
+        code { font-family: var(--mono); }
+        p code, li code, td code { background: var(--code-bg); padding: 0.08rem 0.35rem; font-size: 0.88em; }
+        a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        a:hover { color: var(--accent-light); }
+        .resource-list { list-style: none; padding: 0; margin: 0; }
+        .resource-list li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+        .resource-list li:last-child { border-bottom: none; }
+        .resource-list .resource-name { display: block; font-size: 1.05rem; font-weight: 700; color: var(--accent); text-decoration: none; margin-bottom: 0.15rem; }
+        .resource-list .resource-name:hover { color: var(--accent-light); }
+        .resource-list .resource-desc { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.25rem; }
+        .resource-list .resource-url { display: block; font-family: var(--mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; word-break: break-all; }
+        .resource-list .resource-url:hover { color: var(--accent-light); text-decoration: underline; }
+        ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+        li { margin: 0.25rem 0; }
+        .note { border-left: 3px solid var(--accent); padding: 0.75rem 1rem; background: var(--accent-soft); font-size: 0.95rem; color: var(--ink-soft); margin: 1.25rem 0; }
+        .note.warn { border-left-color: var(--warn); background: #fdf6ec; }
+        .note.ok { border-left-color: var(--ok); background: #eef6ee; }
+        .pill { display: inline-block; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.1rem 0.5rem; border-radius: 2px; border: 1px solid var(--line); background: var(--paper-alt); color: var(--ink-soft); }
+        .pill.ok { color: var(--ok); border-color: #cfe3cf; background: #eef6ee; }
+        .pill.warn { color: var(--warn); border-color: #f0dfc0; background: #fdf6ec; }
+        .pill.bad { color: var(--bad); border-color: #eac7c3; background: #fbeeec; }
+        .footer { border-top: 1px solid var(--line); background: #0f5132; color: #f0dde5; padding: 2.5rem 1.5rem 1rem; margin-top: 3rem; }
+        .footer-container { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        .footer-brand h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+        .footer-brand p { font-size: 0.9rem; color: #b8d4c4; line-height: 1.6; }
+        .footer-section h3 { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #b8d4c4; margin-bottom: 0.75rem; }
+        .footer-section ul { list-style: none; padding: 0; margin: 0; }
+        .footer-section li { margin: 0.3rem 0; }
+        .footer-section a { font-size: 0.9rem; color: #f0dde5; text-decoration: none; }
+        .footer-section a:hover { color: #ffffff; text-decoration: underline; }
+        .footer-bottom { max-width: var(--maxw); margin: 0 auto; padding-top: 1rem; border-top: 1px solid #1a6b45; font-family: var(--mono); font-size: 0.72rem; color: #8fb8a3; text-transform: uppercase; letter-spacing: 0.08em; }
+        .footer-bottom a { color: #b8d4c4; text-decoration: none; }
+        .footer-bottom a:hover { color: #ffffff; }
+        @media (max-width: 680px) {
+            body { font-size: 16px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Aether<span>Identity</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html" class="active" aria-current="page">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Research Outputs · v2.0.0 · Experimental Reference Implementation</span>
+            <h1>Reports</h1>
+            <p class="subtitle">Manuscript, software, experiments, and metadata</p>
+            <p>Access all research outputs and analysis documents for AetherIdentity v2.0.0 (experimental reference implementation; 8 modules, 35 tests, 2 experiments).</p>
+        </div>
+
+        <section>
+            <h3>Manuscript &amp; Software</h3>
+            <ul class="resource-list">
+                <li>
+                    <a href="https://doi.org/10.5281/zenodo.24102739" class="resource-name">AetherIdentity: A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family</a>
+                    <span class="resource-desc">Full research paper (PDF, 33 pages). Zenodo · DOI 10.5281/zenodo.24102739 · v1.0.0.</span>
+                    <a href="https://doi.org/10.5281/zenodo.24102739" class="resource-url">doi.org/10.5281/zenodo.24102739</a>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.6084/m9.figshare.34981891" class="resource-name">Figshare Preprint</a>
+                    <span class="resource-desc">Archived preprint. Figshare · DOI 10.6084/m9.figshare.34981891.</span>
+                    <a href="https://doi.org/10.6084/m9.figshare.34981891" class="resource-url">doi.org/10.6084/m9.figshare.34981891</a>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.17605/OSF.IO/B6AEN" class="resource-name">OSF Preregistration</a>
+                    <span class="resource-desc">Pre-registered evaluation plan for v2.0.0. OSF · DOI 10.17605/OSF.IO/B6AEN · project osf.io/5y783.</span>
+                    <a href="https://doi.org/10.17605/OSF.IO/B6AEN" class="resource-url">doi.org/10.17605/OSF.IO/B6AEN</a>
+                </li>
+                <li>
+                    <a href="https://pypi.org/project/aetheridentity/" class="resource-name">PyPI Package — aetheridentity 2.0.0</a>
+                    <span class="resource-desc">Reference implementation. Published on PyPI. <span class="pill ok">Published</span></span>
+                    <a href="https://pypi.org/project/aetheridentity/" class="resource-url">pypi.org/project/aetheridentity</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetheridentity" class="resource-name">GitHub Repository</a>
+                    <span class="resource-desc">Source repository (code, tests, experiments, paper, figures, metadata).</span>
+                    <a href="https://github.com/gitdeeper15/aetheridentity" class="resource-url">github.com/gitdeeper15/aetheridentity</a>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Formal Documents</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Foundational documents and artifacts</caption>
+                    <thead><tr><th scope="col">Document</th><th scope="col">Version</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Research Paper (PDF)</td><td>1.0.0</td><td>Published (Zenodo)</td></tr>
+                        <tr><td>Figshare Preprint</td><td>1.0.0</td><td>Published (Figshare)</td></tr>
+                        <tr><td>OSF Preregistration</td><td>1.0.0</td><td>Published (OSF)</td></tr>
+                        <tr><td>Reference Implementation</td><td>2.0.0</td><td><span class="pill ok">Built</span> (8 modules)</td></tr>
+                        <tr><td>Test Suite</td><td>2.0.0</td><td><span class="pill ok">35 passed</span> (93%)</td></tr>
+                        <tr><td>Experiments</td><td>2.0.0</td><td><span class="pill ok">2/6 executed</span> (S1, S6)</td></tr>
+                        <tr><td>PyPI Package</td><td>2.0.0</td><td><span class="pill ok">Published</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>v2.0.0 at a Glance</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Snapshot of v2.0.0 maturity</caption>
+                    <thead><tr><th scope="col">Dimension</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Manuscript (v1.0.0)</td><td>Complete (33 pages)</td></tr>
+                        <tr><td>Implementation</td><td><span class="pill ok">Built</span> (8 modules)</td></tr>
+                        <tr><td>Tests</td><td><span class="pill ok">35 passed</span> (93% coverage)</td></tr>
+                        <tr><td>Experiments</td><td><span class="pill ok">2/6 executed</span> (S1, S6); S2–S5 deferred</td></tr>
+                        <tr><td>PyPI package</td><td><span class="pill ok">Published</span> (aetheridentity 2.0.0)</td></tr>
+                        <tr><td>Real-world deployment</td><td><span class="pill bad">Not evaluated</span></td></tr>
+                        <tr><td>Causal claims</td><td>None (argument only)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Propositions</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Propositions and their proof status</caption>
+                    <thead><tr><th scope="col">#</th><th scope="col">Proposition</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>P1</td><td>Determinism of Local Identity Issuance (restated)</td><td><span class="pill warn">Proof sketch</span> (not machine-checked)</td></tr>
+                        <tr><td>P2</td><td>Irreducible Trust Anchor</td><td><span class="pill warn">Proof sketch</span> (regress argument, not machine-checked)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">Both propositions are stated with proof sketches; neither is machine-checked. P1 bears on F4 (determinism of admission). P2 bears on F4 (irreducible anchor).</div>
+        </section>
+
+        <section>
+            <h3>Failure Conditions F1–F5</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Falsification status of the five failure conditions</caption>
+                    <thead><tr><th scope="col">ID</th><th scope="col">Claim under test</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>F1</td><td>Non-redundancy</td><td><span class="pill warn">Not falsified</span> (identity lifecycle missing)</td></tr>
+                        <tr><td>F2</td><td>Orthogonality to verification</td><td><span class="pill warn">Not falsified</span> (narrowly)</td></tr>
+                        <tr><td>F3</td><td>Boundary with governance</td><td><span class="pill warn">Inconclusive</span> (fragile; tested in S6)</td></tr>
+                        <tr><td>F4</td><td>Decentralizability</td><td><span class="pill warn">Not falsified</span> (with residuals)</td></tr>
+                        <tr><td>F5</td><td>Observable benefit</td><td><span class="pill bad">Untested</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">"Not falsified" is a weaker status than "confirmed". F5 remains untested. No condition is confirmed.</div>
+        </section>
+
+        <section>
+            <h3>Evaluation Design (M1–M9, B1–B5, S1–S6)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Proposed metrics and their direction</caption>
+                    <thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Direction</th></tr></thead>
+                    <tbody>
+                        <tr><td>M1</td><td>Identity issuance accuracy</td><td>Higher is better</td></tr>
+                        <tr><td>M2</td><td>Continuity preservation</td><td>Higher is better</td></tr>
+                        <tr><td>M3</td><td>Reputation accuracy</td><td>Higher is better</td></tr>
+                        <tr><td>M4</td><td>Sybil detection rate (with false-positive rate)</td><td>Higher is better</td></tr>
+                        <tr><td>M5</td><td>Delegation scope correctness</td><td>Higher is better</td></tr>
+                        <tr><td>M6</td><td>Identity verification latency</td><td>Lower is better</td></tr>
+                        <tr><td>M7</td><td>Identity storage overhead</td><td>Lower is better</td></tr>
+                        <tr><td>M8</td><td>Revocation propagation latency</td><td>Lower is better</td></tr>
+                        <tr><td>M9</td><td>Convergence preservation</td><td>Must be zero</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note warn"><strong>Partial execution.</strong> In v2.0.0, only S1 and S6 are executed. S2–S5 and most metrics are deferred.</div>
+        </section>
+
+        <section>
+            <h3>Experimental Results (v2.0.0)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Results from experiments/S*/results.json</caption>
+                    <thead><tr><th scope="col">#</th><th scope="col">Experiment</th><th scope="col">Result</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>S1 — Bootstrap (P2)</td><td><span class="pill warn">P2 not falsified</span> (bootstrap requires an anchor)</td></tr>
+                        <tr><td>2</td><td>S6 — Governance overlap (F3)</td><td><span class="pill warn">F3 inconclusive</span> (fragile: holds in some uses, fails in others)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note warn"><strong>Partial evaluation.</strong> S2–S5 are deferred, not passing. F1, F2, F4, and F5 are not evaluated in v2.0.0.</div>
+        </section>
+
+        <section>
+            <h3>Literature Review</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Literature areas covered in the v1.0.0 paper</caption>
+                    <thead><tr><th scope="col">Area</th><th scope="col">Focus</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Decentralized identity and PKI</td><td>Cooper et al. (2008); Zimmermann (1995); Blaze et al. (1996); Ellison et al. (1999); Sporny et al. (2022); Sovrin Foundation (2018)</td><td>Reviewed</td></tr>
+                        <tr><td>Reputation and trust</td><td>Resnick et al. (2000); Josang et al. (2007); Kamvar et al. (2003); Xiong &amp; Liu (2004); Hoffman et al. (2009); Friedman &amp; Resnick (2001)</td><td>Reviewed</td></tr>
+                        <tr><td>Sybil resistance</td><td>Douceur (2002); Nakamoto (2008); Yu et al. (2006); Yu et al. (2008)</td><td>Reviewed</td></tr>
+                        <tr><td>Delegation and capabilities</td><td>Dennis &amp; Van Horn (1966); Birgisson et al. (2014); Biscuit project (n.d.)</td><td>Reviewed</td></tr>
+                        <tr><td>Coordination avoidance</td><td>Hellerstein &amp; Alvaro (2020)</td><td>Reviewed</td></tr>
+                        <tr><td>Signature schemes</td><td>Bernstein et al. (2012); Josefsson &amp; Liusvaara (2017)</td><td>Reviewed</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Archived Publications</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Archives and mirrors</caption>
+                    <thead><tr><th scope="col">Archive</th><th scope="col">DOI / Link</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Zenodo (v1.0.0)</td><td>10.5281/zenodo.24102739</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>Figshare (v1.0.0)</td><td>10.6084/m9.figshare.34981891</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>OSF</td><td>10.17605/OSF.IO/B6AEN</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>OSF Project</td><td>osf.io/5y783</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>PyPI</td><td>pypi.org/project/aetheridentity</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>GitHub</td><td>github.com/gitdeeper15/aetheridentity</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>GitLab</td><td>gitlab.com/gitdeeper15/aetheridentity</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>Codeberg</td><td>codeberg.org/gitdeeper15/aetheridentity</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>Bitbucket</td><td>bitbucket.org/gitdeeper15/aetheridentity</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>Netlify</td><td>aetheridentity.netlify.app</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Metadata</h3>
+            <ul class="resource-list">
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/CITATION.cff" class="resource-name">Citation (CFF)</a>
+                    <span class="resource-desc">Citation File Format · includes Zenodo, Figshare, and OSF DOIs.</span>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/CITATION.cff" class="resource-url">github.com/gitdeeper15/aetheridentity/blob/main/CITATION.cff</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/manifest.json" class="resource-name">Manifest (JSON)</a>
+                    <span class="resource-desc">Project manifest · version and DOI.</span>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/manifest.json" class="resource-url">github.com/gitdeeper15/aetheridentity/blob/main/manifest.json</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/scientific_state.json" class="resource-name">Scientific State (JSON)</a>
+                    <span class="resource-desc">Machine-readable status of the project.</span>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/scientific_state.json" class="resource-url">github.com/gitdeeper15/aetheridentity/blob/main/scientific_state.json</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/REPORTS/v2.0.0/test_report.md" class="resource-name">Test Report (v2.0.0)</a>
+                    <span class="resource-desc">35 tests, 93% coverage, 12 invariants covered.</span>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/REPORTS/v2.0.0/test_report.md" class="resource-url">REPORTS/v2.0.0/test_report.md</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/REPORTS/v2.0.0/evaluation_report.md" class="resource-name">Evaluation Report (v2.0.0)</a>
+                    <span class="resource-desc">S1 (P2) and S6 (F3) executed; S2–S5 deferred.</span>
+                    <a href="https://github.com/gitdeeper15/aetheridentity/blob/main/REPORTS/v2.0.0/evaluation_report.md" class="resource-url">REPORTS/v2.0.0/evaluation_report.md</a>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Version History</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Released versions</caption>
+                    <thead><tr><th scope="col">Version</th><th scope="col">Release</th><th scope="col">Focus</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>v2.0.0</td><td>2026-11-11</td><td>Experimental reference implementation: 8 modules, 35 tests, 2 experiments</td><td><span class="pill ok">Released</span></td></tr>
+                        <tr><td>v1.0.0</td><td>2026-11-10</td><td>Formal Architecture Proposal (33-page paper)</td><td><span class="pill ok">Released</span></td></tr>
+                        <tr><td>v0.1.0</td><td>2026-11-09</td><td>Architectural Hypothesis (original draft)</td><td><span class="pill ok">Released</span></td></tr>
+                        <tr><td><em>planned</em></td><td>2027+</td><td>Full evaluation (S2–S5); AetherMesh integration</td><td><span class="pill warn">Not executed</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Citation &amp; License</h3>
+            <p><strong>APA (paper):</strong> Baladi, S. (2026). <em>AetherIdentity: A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family</em> (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24102739</p>
+            <p><strong>APA (software):</strong> Baladi, S. (2026). <em>AetherIdentity v2.0.0: Reference Implementation of the Falsification-First Identity Architecture</em> (Version 2.0.0). PyPI. https://pypi.org/project/aetheridentity/</p>
+            <p><strong>APA (OSF):</strong> Baladi, S. (2026). <em>AetherIdentity: A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family</em>. OSF. https://doi.org/10.17605/OSF.IO/B6AEN</p>
+            <p><strong>License:</strong> MIT (code) · CC-BY-4.0 (docs, manuscript, figures)</p>
+
+            <h3 style="margin-top: 1.5rem;">BibTeX</h3>
+            <pre><code>@techreport{baladi2026aetheridentity,
+  author       = {Baladi, Samir},
+  title        = {AetherIdentity: A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family},
+  institution  = {Ronin Institute / Rite of Renaissance},
+  type         = {Research Paper},
+  year         = {2026},
+  month        = {November},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.24102739},
+  url          = {https://doi.org/10.5281/zenodo.24102739},
+  note         = {Formal Architecture Proposal --- No implementation claimed.}
+}
+
+@software{baladi2026aetheridentity_v2,
+  author       = {Baladi, Samir},
+  title        = {{AetherIdentity} v2.0.0: Reference Implementation of the Falsification-First Identity Architecture},
+  year         = {2026},
+  month        = {November},
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.24102739},
+  url          = {https://pypi.org/project/aetheridentity/},
+  note         = {Reference implementation. Paper: v1.0.0.}
+}
+
+@misc{baladi2026aetheridentity_osf,
+  author       = {Baladi, Samir},
+  title        = {{AetherIdentity: A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family}},
+  year         = {2026},
+  month        = nov,
+  day          = {11},
+  publisher    = {OSF},
+  doi          = {10.17605/OSF.IO/B6AEN},
+  url          = {https://doi.org/10.17605/OSF.IO/B6AEN},
+  note         = {OSF Preregistration for the v2.0.0 evaluation plan. Associated project: https://osf.io/5y783}
+}</code></pre>
+        </section>
+
+        <section>
+            <h3>Threats to Validity (Summary)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Selected threats to validity</caption>
+                    <thead><tr><th scope="col">ID</th><th scope="col">Threat</th><th scope="col">Mitigation (planned)</th></tr></thead>
+                    <tbody>
+                        <tr><td>T1</td><td>Construct validity</td><td>Report several metrics; invite independent review</td></tr>
+                        <tr><td>T2</td><td>Internal validity</td><td>Equal tuning budgets; ablations; shared seeds</td></tr>
+                        <tr><td>T3</td><td>External validity</td><td>No real-world deployment; no transfer claimed</td></tr>
+                        <tr><td>T4</td><td>Baseline strength</td><td>Well-documented baselines; external configuration review</td></tr>
+                        <tr><td>T5</td><td>Scenario selection</td><td>Pre-register; independent scenario proposals</td></tr>
+                        <tr><td>T6</td><td>Author bias</td><td>Independent review and replication</td></tr>
+                        <tr><td>T7</td><td>Model assumptions</td><td>Sensitivity runs; state assumptions with every result</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="note">
+            <strong>Status note (v2.0.0):</strong> This is an <strong>experimental reference implementation</strong> (v2.0.0) of the identity architecture for the Aether family. 8 Python modules, 35 tests (93% coverage), and 2 experiments (S1, S6) are executed. <strong>No real-world deployment has been evaluated.</strong> F1–F4 are not falsified by argument; F3 is inconclusive. F5 remains untested. S2–S5 are deferred. <em>AetherIdentity is a candidate, not a result.</em>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherIdentity</h3>
+                <p>A Falsification-First Investigation of Decentralized Agent Identity in the Aether Family. A formal architecture (v1.0.0) and an experimental reference implementation (v2.0.0) for multi-agent software ecosystems.</p>
+                <p style="margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Version 2.0.0 · November 2026</p>
+                <p style="margin-top: 0.25rem;"><a href="https://orcid.org/0009-0003-8903-0029">ORCID: 0009-0003-8903-0029</a></p>
+                <p style="margin-top: 0.25rem;"><a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetheridentity">GitHub (Primary)</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetheridentity">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetheridentity">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetheridentity">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://pypi.org/project/aetheridentity/">PyPI Package</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.24102739">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.34981891">Figshare Preprint</a></li>
+                    <li><a href="https://doi.org/10.17605/OSF.IO/B6AEN">OSF Preregistration</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© AetherIdentity 2026 | All rights reserved</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/gitdeeper15/aetheridentity">GitHub</a> ·
+                <a href="https://pypi.org/project/aetheridentity/">PyPI</a> ·
+                <a href="https://doi.org/10.5281/zenodo.24102739">Zenodo</a> ·
+                <a href="https://doi.org/10.6084/m9.figshare.34981891">Figshare</a> ·
+                <a href="https://doi.org/10.17605/OSF.IO/B6AEN">OSF</a> ·
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
